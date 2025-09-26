@@ -1,4 +1,5 @@
 import java.io.*;
+import java.util.ArrayList;
 
 /**
  * This is the provided NumberTriangle class to be used in this coding task.
@@ -89,7 +90,19 @@ public class NumberTriangle {
      */
     public int retrieve(String path) {
         // TODO implement this method
-        return -1;
+        // Assuming that I don't need to check if its a leaf as a stopping condition since it is given
+        // that String.length() <= tree.height()
+        if (path == null || path.isEmpty()) {
+            return getRoot();
+        }
+        char step = path.charAt(0);
+        String rest = path.substring(1);
+
+        if (step == 'l') {
+            return left.retrieve(rest);
+        } else { // step == 'r'
+            return right.retrieve(rest);
+        }
     }
 
     /** Read in the NumberTriangle structure from a file.
@@ -114,18 +127,36 @@ public class NumberTriangle {
 
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
+        // assign the first letters(numbers) of the string to top
         NumberTriangle top = null;
+        ArrayList<NumberTriangle> prevRow = new ArrayList<>();
+        String line;
 
-        String line = br.readLine();
-        while (line != null) {
-
+        while ((line = br.readLine()) != null) {
             // remove when done; this line is included so running starter code prints the contents of the file
             System.out.println(line);
 
             // TODO process the line
+            // make a counter that += 1 for each line?
+            String[] numbers = line.split(" "); // Split on whitespace
+            ArrayList<NumberTriangle> currRow = new ArrayList<>(numbers.length); // creates an arraylist to store this line's numbertriangle objects
+            for (String number : numbers) {
+                currRow.add(new NumberTriangle(Integer.parseInt(number))); // adds the numbers to array
+            }
+            if (top == null) {
+                top = currRow.get(0);
+            }
+            for (int j = 0; j < currRow.size(); j++) {
+                if (j < prevRow.size()) {
+                    prevRow.get(j).setLeft(currRow.get(j));
+                }
+                if (j > 0) {
+                    prevRow.get(j - 1).setRight(currRow.get(j));
+                }
+            }
 
-            //read the next line
-            line = br.readLine();
+            prevRow = currRow;
+
         }
         br.close();
         return top;
