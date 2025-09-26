@@ -133,8 +133,7 @@ public class NumberTriangle {
         String line;
 
         while ((line = br.readLine()) != null) {
-            // remove when done; this line is included so running starter code prints the contents of the file
-            System.out.println(line);
+
 
             // TODO process the line
             // make a counter that += 1 for each line?
